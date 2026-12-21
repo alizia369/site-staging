@@ -16,7 +16,10 @@ import re
 from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent
-SITE = "https://ali-zia.me"
+# Canonical address for <link rel="canonical"> and social cards. ali-zia.me currently redirects only its
+# home page here (inner pages 404 on that host), so point canonicals at GitHub Pages until the domain
+# serves the site itself; then set this back to "https://ali-zia.me".
+SITE = "https://alizia369.github.io"
 # Optional base path for a preview copy served below a domain root, e.g. SITE_BASE=/site-staging
 # for https://alizia369.github.io/site-staging/. Leave unset for production: output is unchanged.
 BASE = os.environ.get("SITE_BASE", "").rstrip("/")
@@ -88,7 +91,7 @@ ICONS = {
     "orcid": '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8.3 17H6.9V9.4h1.4V17Zm-.7-8.6a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM17.3 13.2c0 2.2-1.6 3.8-4 3.8h-3V9.4h3c2.4 0 4 1.6 4 3.8Zm-1.4 0c0-1.5-1-2.5-2.7-2.5h-1.5v5h1.5c1.7 0 2.7-1 2.7-2.5Z"/>',
     "linkedin": '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/>',
 }
-LINKS = [("mail", "mailto:alizia369@gmail.com", "Email"),
+LINKS = [("mail", "mailto:a.zia@latrobe.edu.au", "Email"),
          ("scholar", "https://scholar.google.com/citations?user=BVBJ06QAAAAJ", "Google Scholar"),
          ("github", "https://github.com/alizia369", "GitHub"),
          ("orcid", "https://orcid.org/0000-0003-4819-6666", "ORCID"),
@@ -140,7 +143,7 @@ def page(path, title, description, body):
   <main id="content">
 {body}
     <footer>
-      <p>Get in touch at <a href="mailto:alizia369@gmail.com">alizia369@gmail.com</a> or <a href="mailto:ali.zia@anu.edu.au">ali.zia@anu.edu.au</a>.</p>
+      <p>Get in touch at <a href="mailto:a.zia@latrobe.edu.au">a.zia@latrobe.edu.au</a> or <a href="mailto:alizia369@gmail.com">alizia369@gmail.com</a>.</p>
       <p>Code on <a href="https://github.com/alizia369">GitHub</a>, papers on <a href="https://scholar.google.com/citations?user=BVBJ06QAAAAJ">Google Scholar</a>, and <a href="https://orcid.org/0000-0003-4819-6666">ORCID</a> and <a href="https://www.linkedin.com/in/ali-zia-0411b123/">LinkedIn</a> profiles.</p>
       <p>Last updated {updated}.</p>
       <button class="theme-switch" type="button" id="theme-switch">Dark theme</button>
@@ -291,12 +294,14 @@ def build_home(news, pubs, code):
     <section id="glance" aria-labelledby="glance-h">
       <h2 id="glance-h">At a glance</h2>
       {glance_tiles}
+      {citation_chart()}
       {milestones_html()}
       <a class="more-link" href="/resume/#pathway">Full career pathway</a>
     </section>
 
     <section id="recognition" aria-labelledby="rec-h">
-      <h2 id="rec-h">Selected awards and recognition</h2>
+      <h2 id="rec-h">Leadership, editorial roles and awards</h2>
+      <p class="measure">I co-supervise four PhD students, co-lead the CSIRO ML Workshop Series and work with partners including Agriculture Victoria, Hort Innovation, GRDC, Denso and Turosi. <a href="/grants/">Funding and my role on each grant</a>.</p>
       {recognition_html(pubs)}
     </section>
 
@@ -309,7 +314,7 @@ def build_home(news, pubs, code):
     <section id="research-themes">
       <h2>Research</h2>
       {theme_teasers()}
-      <a class="more-link" href="/research/#applications">Applications in agriculture, health, energy and IoT</a>
+      <a class="more-link" href="/research/#methods-grid">How the methods map onto applications</a> &nbsp; <a class="more-link" href="/research/#applications">Applications in agriculture, health, energy and IoT</a>
     </section>
 
     <section id="featured">
@@ -399,18 +404,19 @@ def build_teaching():
 
     <section aria-labelledby="courses-h">
       <h2 id="courses-h">Courses</h2>
+      <p class="measure"><b>Courses I have convened</b> include Artificial Intelligence, Machine Learning, Computer Vision, Human–Computer Interaction, Systems Programming and Programming, along with others below. As convenor I was responsible for each course's design, assessment and delivery.</p>
       <div class="two">
         <div>
           <ul class="entries">
-            <li><div class="h">La Trobe University</div><div class="s">Data Analysis and Design (casual lecturer)</div></li>
-            <li><div class="h">Griffith University, 2014–2021</div><div class="s">Lecturer and lab instructor: Sensor Networks (3706ICT) and Introduction to Big Data Analytics (7030ICT) during the ARC Hub postdoc; Introduction to Programming (1001ICT), Software Development (1802ICT), Programming Principles (7001ICT), Software Engineering, Advanced Programming and Software Design. Student Coach for first-year ICT students.</div></li>
+            <li><div class="h">La Trobe University</div><div class="s">Data Analysis and Design (casual lecturer, 2026)</div></li>
+            <li><div class="h">Griffith University, 2014–2021</div><div class="s">Sessional lecturer and lab instructor: Sensor Networks (3706ICT) and Introduction to Big Data Analytics (7030ICT) during the ARC Hub postdoc; Introduction to Programming (1001ICT), Software Development (1802ICT), Programming Principles (7001ICT), Software Engineering, Advanced Programming and Software Design. Student Coach for first-year ICT students.</div></li>
             <li><div class="h">Australian National University</div><div class="s">Teaching in computing courses</div></li>
           </ul>
         </div>
         <div>
           <ul class="entries">
-            <li><div class="h">COMSATS University, Pakistan</div><div class="s">Artificial Intelligence (eight semesters), Machine Learning (three), Computer Vision (two), Systems Programming and Advanced Operating Systems; designed the AI, Operating Systems and Systems Programming courses</div></li>
-            <li><div class="h">Also taught</div><div class="s">Electric Circuits (Griffith, 1301ENG), Human–Computer Interaction, Computing for Management</div></li>
+            <li><div class="h">COMSATS University, Pakistan</div><div class="s">Convenor and lecturer: Artificial Intelligence (eight semesters), Machine Learning (three), Computer Vision (two), Systems Programming, Human–Computer Interaction and Advanced Operating Systems; designed the AI, Operating Systems and Systems Programming courses</div></li>
+            <li><div class="h">Also taught</div><div class="s">Electric Circuits (Griffith, 1301ENG), Computing for Management</div></li>
             <li><div class="h">Service at COMSATS</div><div class="s">Batch advisor and student counsellor; member of campus-level committees and of the teams organising international conferences, workshops and seminars</div></li>
           </ul>
         </div>
@@ -467,8 +473,8 @@ def build_resume():
     body = """
     <section aria-labelledby="t">
       <h1 class="page-title" id="t">Resume</h1>
-      <p class="intro-text">A summary of my career is below. The PDFs carry full details; they date from 2023 and 2024 and will be refreshed.</p>
-      <div class="downloads"><a class="primary" href="/assets/cv/Ali_Zia_CV_short.pdf">Short resume (PDF)</a><a href="/assets/cv/Ali_Zia_CV_detailed.pdf">Detailed resume (PDF)</a></div>
+      <p class="intro-text">A summary of my career is below. The CV has full details of positions, publications, funding, teaching, service and referees.</p>
+      <div class="downloads"><a class="primary" href="/assets/cv/Ali_Zia_CV.pdf">Curriculum vitae (PDF, November 2026)</a></div>
     </section>
 
     <section class="career-path" id="pathway" aria-labelledby="path-h">
@@ -484,12 +490,13 @@ def build_resume():
           <ul class="entries">
             <li><div class="h">Research Fellow</div><div class="s">School of Computing, Engineering and Mathematical Sciences, La Trobe University</div></li>
             <li><div class="h">Adjunct appointments</div><div class="s">CSIRO and the Australian National University</div></li>
-            <li><div class="h">Postdoctoral Research Fellow</div><div class="s">Future Science Platform, Australian National University and CSIRO</div></li>
-            <li><div class="h">Postdoctoral Researcher</div><div class="s">ARC Hub for Driving Farming Productivity and Disease Prevention, Griffith University</div></li>
-            <li><div class="h">Developer, lab instructor and lecturer</div><div class="s">Griffith University</div></li>
+            <li><div class="h">Postdoctoral Research Fellow</div><div class="s">MLAI Future Science Platform, Australian National University and CSIRO</div></li>
+            <li><div class="h">Research Fellow (postdoctoral)</div><div class="s">ARC Hub for Driving Farming Productivity and Disease Prevention, Griffith University</div></li>
+            <li><div class="h">Sessional lecturer, lab instructor and student coach</div><div class="s">Griffith University</div></li>
+            <li><div class="h">Software architect and programmer</div><div class="s">Griffith Online Team, Griffith University</div></li>
             <li><div class="h">Assistant Professor</div><div class="s">COMSATS University, Pakistan</div></li>
             <li><div class="h">Research Scholar</div><div class="s">NICTA, Australia</div></li>
-            <li><div class="h">Software Engineer</div><div class="s">Systems Ltd, Cambridge Docs and Techlogix, Pakistan</div></li>
+            <li><div class="h">Software Engineer</div><div class="s">Systems Ltd, CambridgeDocs and Techlogix, Pakistan</div></li>
           </ul>
         </div>
         <div>
@@ -563,6 +570,84 @@ def tile(value, label, detail, decimals=0, prefix="", suffix=""):
 
 def tiles(items, cols, label):
     return f'<div class="tiles t{cols}" role="group" aria-label="{esc(label)}">{"".join(items)}</div>'
+
+
+def citation_chart():
+    """Citations per year from data/scholar.json (refreshed by .github/workflows/scholar.yml)."""
+    by = {int(y): c for y, c in SCHOLAR.get("by_year", {}).items()}
+    if not by:
+        return ""
+    years = list(range(min(by), max(by) + 1))
+    top = max(by.values())
+    upd = SCHOLAR.get("updated", "")
+    to_date = f"{int(upd[8:10])} {MONTHS[int(upd[5:7]) - 1]}" if len(upd) == 10 else ""
+    shown = set(years[-3:])  # direct labels on the latest three years; the rest show on hover or focus
+    bars = []
+    for y in years:
+        c = by.get(y, 0)
+        partial = " (to date)" if y == years[-1] and to_date else ""
+        cls = ' class="on"' if y in shown else ""
+        bars.append(f'<li{cls} style="--h:{c / top * 100:.1f}%"><span class="bar" tabindex="0" aria-label="{y}{partial}: {c} citations">'
+                    f'<span class="v" aria-hidden="true">{c}</span></span><span class="yr" aria-hidden="true">{y}</span></li>')
+    rows = "".join(f"<tr><th scope=\"row\">{y}</th><td>{by.get(y, 0)}</td></tr>" for y in years)
+    end = f"{to_date} {years[-1]}" if to_date else scholar_date()
+    return (f'<figure class="cites" aria-labelledby="cites-h">'
+            f'<p class="cites-h" id="cites-h">Citations per year</p>'
+            f'<ol class="cbars" style="--n:{len(years)}">{"".join(bars)}</ol>'
+            f'<table class="sr"><caption>Google Scholar citations per year</caption><tr><th scope="col">Year</th><th scope="col">Citations</th></tr>{rows}</table>'
+            f'<figcaption>Google Scholar, {years[0]} to {end}. '
+            f'Refreshed automatically every three days.</figcaption></figure>')
+
+
+# Rows are the three research themes plus everything else; columns are application areas.
+# Both read the topic tags in data/publications.json, so retagging a paper moves it in the grid.
+GRID_ROWS = [("topology", "Topological deep learning", {"topology"}),
+             ("hyperspectral", "Hyperspectral and multimodal sensing", {"hyperspectral", "3d"}),
+             ("reliable", "Reliable AI under real conditions", {"anomaly", "robustness"}),
+             ("ml", "Other machine learning", None)]
+GRID_COLS = [("agri", "Agriculture and food", {"agriculture"}),
+             ("health", "Health", {"health"}),
+             ("sensing", "Radar and sensing", {"sensing"}),
+             ("general", "Methods and other areas", None)]
+
+
+def methods_grid(pubs):
+    theme_tags = set().union(*(r[2] for r in GRID_ROWS if r[2]))
+    app_tags = set().union(*(c[2] for c in GRID_COLS if c[2]))
+
+    def in_row(p, tags):
+        t = set(p["topics"])
+        return bool(t & tags) if tags else not t & theme_tags
+
+    def in_col(p, tags):
+        t = set(p["topics"])
+        return bool(t & tags) if tags else not t & app_tags
+
+    cells = {(r, c): [p for p in pubs if in_row(p, rt) and in_col(p, ct)] for r, _, rt in GRID_ROWS for c, _, ct in GRID_COLS}
+    # The catch-all corner (other ML, no application tag) would set the scale and wash out the rest
+    top = max(len(v) for k, v in cells.items() if k != ("ml", "general")) or 1
+    head = "".join(f'<th scope="col">{esc(cl)}</th>' for _, cl, _ in GRID_COLS)
+    body, lists = [], []
+    for r, rl, _ in GRID_ROWS:
+        tds = []
+        for c, cl, _ in GRID_COLS:
+            ps = cells[(r, c)]
+            if not ps:
+                tds.append('<td class="z"><span aria-label="no papers">–</span></td>')
+                continue
+            cid = f"mg-{r}-{c}"
+            word = "paper" if len(ps) == 1 else "papers"
+            tds.append(f'<td style="--k:{min(len(ps) / top, 1):.2f}"><a class="cell" href="#{cid}" aria-controls="{cid}" '
+                       f'aria-label="{len(ps)} {word}: {esc(rl)}, {esc(cl)}">{len(ps)}</a></td>')
+            items = "".join(f'<li><a href="/publications/#{pub_id(p)}">{esc(p["title"])}</a> '
+                            f'<span class="muted">{esc(p.get("short") or p["venue"])} {p["year"]}</span></li>'
+                            for p in sorted(ps, key=lambda p: -p["year"]))
+            lists.append(f'<div class="mg-list" id="{cid}" tabindex="-1"><p class="mg-list-h">{esc(rl)} <span aria-hidden="true">×</span>'
+                         f'<span class="sr"> in</span> {esc(cl)}</p><ul>{items}</ul></div>')
+        body.append(f'<tr><th scope="row">{esc(rl)}</th>{"".join(tds)}</tr>')
+    return (f'<div class="mg-wrap"><table class="mgrid"><caption class="sr">Publications by method and application area</caption>'
+            f'<thead><tr><td></td>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+            f'<div class="mg-lists">{"".join(lists)}</div>')
 
 
 def fixed_tile(key):
@@ -768,13 +853,32 @@ def build_research(projects, earlier, pubs, code):
       <h1 class="page-title" id="t">Research</h1>
       <p class="intro-text">My work asks how to give learning systems structure they can trust: the shape of the data, the physics of the sensor and the relationships between modalities. It runs along three themes and is applied with partners in agriculture, food, health, energy and industry.</p>
       {stats}
-      <nav class="jump" aria-label="On this page">{"".join(f'<a href="#{t["id"]}">{esc(t["title"])}</a>' for t in OV["themes"])}<a href="#applications">Applications</a></nav>
+      <nav class="jump" aria-label="On this page">{"".join(f'<a href="#{t["id"]}">{esc(t["title"])}</a>' for t in OV["themes"])}<a href="#methods-grid">Methods across applications</a><a href="#directions">Next directions</a><a href="#applications">Applications</a></nav>
+    </section>
+
+    <section id="methods-grid" aria-labelledby="mg-h">
+      <h2 id="mg-h">Methods across applications</h2>
+      <p class="intro-text">How my published work spreads across method and application. Each number counts papers; select one to list them. A paper that combines methods or areas appears in more than one cell.</p>
+      {methods_grid(pubs)}
     </section>
 
     <section aria-labelledby="themes-h">
       <h2 id="themes-h">Research themes</h2>
       <p class="intro-text">Each tag opens the paper behind it on the Publications page.</p>
       {"".join(themes)}
+    </section>
+
+    <section id="directions" aria-labelledby="dir-h">
+      <h2 id="dir-h">Next directions</h2>
+      <div class="measure">
+        <p>Over the next five years I want to turn topological and geometric structure from a useful regulariser into a working theory of learning from weak signals: what structure survives noise, missing labels and shifted data, and how a model can use it with guarantees rather than hope. Three lines of work carry this forward.</p>
+        <ul class="plain">
+          <li><b>Computational topology for weak signals.</b> Persistent homology that is stable and differentiable on 3D hyperspectral data, so faint material signatures such as early disease or contamination are kept rather than averaged away.</li>
+          <li><b>Structure-aware optimal transport.</b> Transport plans constrained by topology and curvature, building on our NeurIPS 2026 work, for aligning modalities and adapting models at test time without source data.</li>
+          <li><b>Inverse problems in spectral imaging.</b> Hyperspectral unmixing and depth from chromatic aberration posed as structured inverse problems, with topological priors on the solution and checks on when the recovered structure can be trusted.</li>
+        </ul>
+        <p>Underneath all three is one question: how to tell, from geometry and topology alone, when a model's representation can be relied on.</p>
+      </div>
     </section>
 
     <section id="applications" aria-labelledby="apps-h">

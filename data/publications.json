@@ -66,7 +66,8 @@
     "code": "https://github.com/alizia369/TopoOT"
    },
    "featured": true,
-   "selected": true
+   "selected": true,
+   "note": "Accepted"
   },
   {
    "year": 2026,
@@ -115,6 +116,22 @@
    ],
    "links": {
     "arxiv": "https://arxiv.org/abs/2605.14239"
+   },
+   "selected": true,
+   "short": "IEEE TGRS",
+   "note": "Accepted"
+  },
+  {
+   "year": 2026,
+   "title": "WS-Net: Weak-Signal Representation Learning and Gated Abundance Reconstruction for Hyperspectral Unmixing via State-Space and Weak Signal Attention Fusion",
+   "authors": "Z. Long, A. Zia, G. Fu, V. Rolland, J. Zhou",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "type": "journal",
+   "topics": [
+    "hyperspectral"
+   ],
+   "links": {
+    "arxiv": "https://arxiv.org/abs/2603.09037"
    },
    "selected": true,
    "short": "IEEE TGRS",
@@ -212,20 +229,6 @@
   },
   {
    "year": 2026,
-   "title": "WS-Net: Weak-Signal Representation Learning and Gated Abundance Reconstruction for Hyperspectral Unmixing via State-Space and Weak Signal Attention Fusion",
-   "authors": "Z. Long, A. Zia, G. Fu, V. Rolland, J. Zhou",
-   "venue": "arXiv preprint",
-   "type": "preprint",
-   "topics": [
-    "hyperspectral"
-   ],
-   "links": {
-    "arxiv": "https://arxiv.org/abs/2603.09037"
-   },
-   "selected": true
-  },
-  {
-   "year": 2026,
    "title": "Geometry-Aware Semantic Reasoning for Training-Free Video Anomaly Detection",
    "authors": "A. Zia, U. Ali, M. U. Ramzan, H. Abid, A. Rehman, W. Xiang",
    "venue": "arXiv preprint",
@@ -279,6 +282,32 @@
    "links": {
     "arxiv": "https://arxiv.org/abs/2603.09484"
    },
+   "selected": false
+  },
+  {
+   "year": 2026,
+   "title": "Fine-Grained Pixel-Wise Hyperspectral Land-Cover Classification in Large-Scale Scenes Using Patch-Based Hypergraph Feature Enrichment",
+   "authors": "M. Husnain, A. Zia, V. Rolland, J. Zhou",
+   "venue": "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)",
+   "short": "IGARSS",
+   "type": "conference",
+   "topics": [
+    "hyperspectral"
+   ],
+   "links": {},
+   "selected": false
+  },
+  {
+   "year": 2026,
+   "title": "Region Consistent Hypergraph-Regularised Learning for Coastal Wetland Hyperspectral Mapping Under Noisy Annotations",
+   "authors": "D. Effah, A. Zia, M. Awrangjeb, Y. Gao",
+   "venue": "IEEE International Geoscience and Remote Sensing Symposium (IGARSS)",
+   "short": "IGARSS",
+   "type": "conference",
+   "topics": [
+    "hyperspectral"
+   ],
+   "links": {},
    "selected": false
   },
   {
@@ -365,7 +394,7 @@
    "short": "AI Review",
    "type": "journal",
    "topics": [
-    "other"
+    "sensing"
    ],
    "links": {},
    "selected": true
@@ -573,7 +602,8 @@
    "short": "DICTA",
    "type": "conference",
    "topics": [
-    "hyperspectral"
+    "hyperspectral",
+    "agriculture"
    ],
    "links": {},
    "selected": true
