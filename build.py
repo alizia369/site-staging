@@ -223,9 +223,22 @@ def repo_row(r):
             f'<p>{esc(r["text"])}{site}</p></div>')
 
 
+def news_photos(n):
+    """Optional "photos" on a news item: [{"img": path under assets/img/, "alt": text}], shown as thumbnails."""
+    ph = n.get("photos") or []
+    for p in ph:
+        if not (ROOT / "assets" / "img" / p["img"]).exists():
+            raise SystemExit(f"data/news.json: photo {p['img']} not found in assets/img")
+    if not ph:
+        return ""
+    return '<span class="news-photos">' + "".join(
+        f'<a href="/assets/img/{esc(p["img"])}" title="Open full size"><img src="/assets/img/{esc(p["img"])}" alt="{esc(p["alt"])}" loading="lazy"></a>'
+        for p in ph) + "</span>"
+
+
 def build_home(news, pubs, code):
     items = "".join(
-        f'<li{" class=\"more\"" if i >= 6 else ""}><time datetime="{esc(n["date"])}">{nice_date(n["date"])}</time><span>{n["text"]}</span></li>'
+        f'<li{" class=\"more\"" if i >= 6 else ""}><time datetime="{esc(n["date"])}">{nice_date(n["date"])}</time><span>{n["text"]}{news_photos(n)}</span></li>'
         for i, n in enumerate(news))
     toggle = ('<button class="toggle" type="button" aria-expanded="false" aria-controls="news-list" id="news-toggle">Show older news</button>'
               if len(news) > 6 else "")

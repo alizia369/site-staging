@@ -3,6 +3,21 @@
  "items": [
   {
    "year": 2027,
+   "title": "TopoRadar: Learning Persistent Topological Structure for Multi-View Radar Semantic Segmentation",
+   "authors": "A. Zia, M. U. Ramzan, U. Ali, A. Khamis, A. Rehman, W. Xiang",
+   "venue": "International Conference on Learning Representations (ICLR)",
+   "short": "ICLR",
+   "type": "conference",
+   "topics": [
+    "sensing",
+    "topology"
+   ],
+   "links": {},
+   "selected": true,
+   "note": "Accepted"
+  },
+  {
+   "year": 2027,
    "title": "Context-Aware AI for Localised Pollen-Risk Guidance in Asthma Self-Management",
    "authors": "Z. Sako, A. Zia, N. Wickramasinghe",
    "venue": "Hawaii International Conference on System Sciences (HICSS-60)",
@@ -81,7 +96,7 @@
     "topology"
    ],
    "links": {
-    "paper": "https://eccv.ecva.net/virtual/2026/poster/5805",
+    "paper": "https://doi.org/10.1007/978-3-032-37517-9_20",
     "arxiv": "https://arxiv.org/abs/2606.31609",
     "code": "https://github.com/alizia369/HyperRadar"
    },
@@ -115,11 +130,11 @@
     "sensing"
    ],
    "links": {
+    "paper": "https://doi.org/10.1109/TGRS.2026.3750111",
     "arxiv": "https://arxiv.org/abs/2605.14239"
    },
    "selected": true,
-   "short": "IEEE TGRS",
-   "note": "Accepted"
+   "short": "IEEE TGRS"
   },
   {
    "year": 2026,
@@ -131,11 +146,11 @@
     "hyperspectral"
    ],
    "links": {
+    "paper": "https://doi.org/10.1109/TGRS.2026.3757848",
     "arxiv": "https://arxiv.org/abs/2603.09037"
    },
    "selected": true,
-   "short": "IEEE TGRS",
-   "note": "Accepted"
+   "short": "IEEE TGRS"
   },
   {
    "year": 2026,
@@ -164,6 +179,7 @@
     "topology"
    ],
    "links": {
+    "paper": "https://doi.org/10.1109/JSEN.2025.3648413",
     "arxiv": "https://arxiv.org/abs/2510.15547",
     "code": "https://github.com/alizia369/MM-HCAN"
    },
@@ -174,14 +190,16 @@
    "year": 2026,
    "title": "HyperEcho: Structured Higher Order Representation for Automotive Radar Semantic Segmentation",
    "authors": "A. Khamis, M. U. Ramzan, U. Ali, A. Zia",
-   "venue": "IEEE International Conference on Pervasive Computing and Communications (PerCom)",
-   "short": "IEEE PerCom",
+   "venue": "IEEE International Conference on Pervasive Computing and Communications Workshops (PerCom Workshops)",
+   "short": "IEEE PerCom Workshops",
    "type": "conference",
    "topics": [
     "sensing",
     "topology"
    ],
-   "links": {},
+   "links": {
+    "paper": "https://doi.org/10.1109/PerComWorkshops68308.2026.11585261"
+   },
    "selected": true
   },
   {

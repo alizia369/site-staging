@@ -102,6 +102,10 @@ figcaption { font-size: .85rem; color: var(--ink-2); margin-top: 8px; max-width:
 .news li:first-child { border-top: 0; }
 .news time { color: var(--ink-2); font-size: .9rem; padding-top: 1px; }
 .news li.more { display: none; }
+.news-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.news-photos a { display: block; line-height: 0; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.news-photos img { height: 112px; width: auto; max-width: 100%; object-fit: cover; display: block; }
+@media (max-width: 560px) { .news-photos img { height: 84px; } }
 .news.open li.more { display: grid; }
 .toggle { margin-top: 10px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font: 500 .88rem var(--sans); color: var(--ink); cursor: pointer; }
 .toggle:hover { border-color: var(--leaf); color: var(--leaf); }
