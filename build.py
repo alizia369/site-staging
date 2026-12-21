@@ -297,12 +297,6 @@ def build_home(news, pubs, code):
       </figure>
     </section>
 
-    <aside class="upcoming" aria-label="Upcoming tutorial">
-      <span class="up-label">Upcoming tutorial · ACML 2026 · Melbourne · 1 December 2026</span>
-      <p class="up-title"><a href="https://alizia369.github.io/acml2026-tdl/">Topological Deep Learning for Robust Representation Learning: Foundations, Architectures, and Applications</a></p>
-      <p class="up-text">A 150-minute introduction to bringing topology and higher-order structure into modern machine learning, at the 18th Asian Conference on Machine Learning.</p>
-      <div class="actions"><a class="code" href="https://alizia369.github.io/acml2026-tdl/">Tutorial website</a><a href="https://www.acml-conf.org/2026/program/tutorials/">ACML 2026 tutorials</a></div>
-    </aside>
 
     <section id="glance" aria-labelledby="glance-h">
       <h2 id="glance-h">At a glance</h2>
