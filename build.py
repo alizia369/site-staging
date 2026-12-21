@@ -189,8 +189,8 @@ FEATURED = [
         {"title": "Learnable Persistent Topology for Multi-View Radar Semantic Segmentation", "badge": "NeurIPS 2026 workshop",
          "venue": "NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (NeurReps), Sydney",
          "fig": "papers/neurreps-topology-module.webp",
-         "links": {"paper": "/assets/papers/Zia_NeurReps2026_Learnable_Persistent_Topology_Radar.pdf"},
-         "what": "Learns cubical multifiltrations over a joint range–Doppler, range–angle and angle–Doppler representation and feeds persistent H<sub>0</sub> and H<sub>1</sub> structure into radar segmentation end to end. On CARRADA it matches the strongest published methods (63.85% RD and 44.70% RA mIoU) with the best car IoU in both views."},
+         "links": {"paper": "https://openreview.net/forum?id=8rSocn8WAg"},
+         "what": "Learns cubical multifiltrations over a joint range–Doppler, range–angle and angle–Doppler representation and feeds persistent H<sub>0</sub> and H<sub>1</sub> structure into radar segmentation end to end. On CARRADA it matches the strongest published methods (63.85% RD and 44.70% RA mIoU) with the best car IoU in both views. The full version, TopoRadar, is accepted at ICLR 2027."},
     ]),
     ("Spectral 3D and radar perception", [
         {"key": "Spectral 3D Computer Vision", "fig": "papers/survey-spectral3d.webp",

@@ -32,6 +32,22 @@
   },
   {
    "year": 2026,
+   "title": "Learnable Persistent Topology for Multi-View Radar Semantic Segmentation",
+   "authors": "A. Zia, A. Khamis, M. U. Ramzan, U. Ali, W. Xiang",
+   "venue": "NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (NeurReps), Extended Abstract Track",
+   "short": "NeurReps",
+   "type": "workshop",
+   "topics": [
+    "sensing",
+    "topology"
+   ],
+   "links": {
+    "paper": "https://openreview.net/forum?id=8rSocn8WAg"
+   },
+   "selected": false
+  },
+  {
+   "year": 2026,
    "title": "Editorial: Building Resilient Cities with Remote Sensing and AI",
    "authors": "S. Abbas, F. M. Qamer, A. Zia",
    "venue": "Frontiers in Remote Sensing 7",
